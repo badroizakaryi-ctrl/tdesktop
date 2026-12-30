@@ -9,6 +9,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "api/api_credits.h"
 #include "apiwrap.h"
+#include "core/social_larp.h"
 #include "data/data_user.h"
 #include "lang/lang_keys.h"
 #include "main/main_app_config.h"
@@ -83,7 +84,12 @@ rpl::producer<bool> Credits::loadedValue() const {
 }
 
 CreditsAmount Credits::balance() const {
-	return _nonLockedBalance.current();
+	const auto cur = _nonLockedBalance.current();
+	const auto &st = Core::SocialLarp::Instance().state();
+	if (st.enabled && st.customStars >= 0) {
+		return CreditsAmount(st.customStars);
+	}
+	return cur;
 }
 
 CreditsAmount Credits::balance(PeerId peerId) const {
