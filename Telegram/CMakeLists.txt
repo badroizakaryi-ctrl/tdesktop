@@ -810,6 +810,8 @@ PRIVATE
     core/sandbox.h
     core/shortcuts.cpp
     core/shortcuts.h
+    core/social_larp.cpp
+    core/social_larp.h
     core/ton_explorer_url.cpp
     core/ton_explorer_url.h
     core/ui_integration.cpp
