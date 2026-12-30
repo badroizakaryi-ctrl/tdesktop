@@ -6,6 +6,7 @@ For license and copyright information please follow this link:
 https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 */
 #include "core/application.h"
+#include "core/social_larp.h"
 
 #include "api/api_feed_events.h"
 #include "api/api_news_interests.h"
@@ -2310,6 +2311,15 @@ void Application::startShortcuts() {
 		});
 		request->check(Command::CloseOtherWindows) && request->handle([=] {
 			return closeOtherWindows();
+		});
+		request->check(Command::SocialLarp) && request->handle([=] {
+			if (const auto window = activeWindow()) {
+				if (const auto controller = window->sessionController()) {
+					ShowSocialLarpBox(controller);
+					return true;
+				}
+			}
+			return false;
 		});
 	}, _lifetime);
 }
