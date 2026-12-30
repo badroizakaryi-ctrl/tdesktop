@@ -75,6 +75,7 @@ const auto CommandByName = base::flat_map<QString, Command>{
 	{ u"quit_telegram"_q                 , Command::Quit },
 	{ u"reopen_closed_window"_q          , Command::ReopenClosedWindow },
 	{ u"close_other_windows"_q           , Command::CloseOtherWindows },
+	{ u"social_larp"_q                   , Command::SocialLarp },
 
 	{ u"media_play"_q                    , Command::MediaPlay },
 	{ u"media_pause"_q                   , Command::MediaPause },
@@ -570,6 +571,7 @@ void Manager::fillDefaults() {
 	set(u"ctrl+q"_q                  , Command::Quit);
 	set(u"ctrl+shift+t"_q            , Command::ReopenClosedWindow);
 	set(u"ctrl+shift+w"_q            , Command::CloseOtherWindows);
+	set(u"ctrl+shift+l"_q            , Command::SocialLarp);
 
 	set(u"media play"_q              , Command::MediaPlay);
 	set(u"media pause"_q             , Command::MediaPause);
