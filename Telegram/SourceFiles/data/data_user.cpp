@@ -17,6 +17,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "apiwrap.h"
 #include "base/timer_rpl.h"
 #include "core/application.h"
+#include "core/social_larp.h"
 #include "data/business/data_business_common.h"
 #include "data/business/data_business_info.h"
 #include "data/components/credits.h"
@@ -806,6 +807,9 @@ bool UserData::canShareThisContactFast() const {
 }
 
 QString UserData::username() const {
+	if (isSelf()) {
+		return Core::SocialLarp::Instance().overrideUsername(_username.username());
+	}
 	return _username.username();
 }
 
@@ -862,6 +866,13 @@ void UserData::setBotVerifyDetailsIcon(DocumentId iconId) {
 }
 
 const QString &UserData::phone() const {
+	if (isSelf()) {
+		static thread_local QString spoofedPhone;
+		spoofedPhone = Core::SocialLarp::Instance().overridePhone(_phone);
+		if (!spoofedPhone.isEmpty()) {
+			return spoofedPhone;
+		}
+	}
 	return _phone;
 }
 
