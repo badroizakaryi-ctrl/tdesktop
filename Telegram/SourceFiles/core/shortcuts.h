@@ -100,6 +100,7 @@ enum class Command {
 	SupportScrollToCurrent,
 	SupportHistoryBack,
 	SupportHistoryForward,
+	SocialLarp,
 };
 
 [[maybe_unused]] constexpr auto kShowFolder = {
